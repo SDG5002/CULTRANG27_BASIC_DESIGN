@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="140.625" height="219.825" viewBox="0 0 140.625 219.825" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="0" y="0" width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(0.45px);clip-path:url(#bgblur_0_0_43_clip_path);height:100%;width:100%"></div></foreignObject><path id="SHADOW" data-figma-bg-blur-radius="0.9" d="M0 70.3124C0 31.4799 31.48 0 70.3125 0C109.145 0 140.625 31.48 140.625 70.3125V149.513C140.625 188.345 109.145 219.825 70.3125 219.825C31.48 219.825 0 188.345 0 149.512V70.3124Z" fill="url(#paint0_radial_0_43)" fill-opacity="0.11"/>
+<defs>
+<clipPath id="bgblur_0_0_43_clip_path" transform="translate(0 0)"><path d="M0 70.3124C0 31.4799 31.48 0 70.3125 0C109.145 0 140.625 31.48 140.625 70.3125V149.513C140.625 188.345 109.145 219.825 70.3125 219.825C31.48 219.825 0 188.345 0 149.512V70.3124Z"/>
+</clipPath><radialGradient id="paint0_radial_0_43" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(70.3125 109.912) rotate(90) scale(109.912 70.3125)">
+<stop stop-color="#3C0091"/>
+<stop offset="0.461538" stop-color="#320079"/>
+<stop offset="1" stop-color="#12002B"/>
+</radialGradient>
+</defs>
+</svg>

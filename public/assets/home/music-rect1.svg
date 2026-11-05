@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="63.6233" height="21.4414" viewBox="0 0 63.6233 21.4414" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<foreignObject x="-4.52813" y="-4.52813" width="72.6795" height="30.4976"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2.26px);clip-path:url(#bgblur_0_0_39_clip_path);height:100%;width:100%"></div></foreignObject><g id="musicRect" data-figma-bg-blur-radius="4.52813">
+<use xlink:href="#stroke0_0_39" fill="#8D8599" fill-opacity="0.56"/>
+<mask id="stroke1_0_39" fill="white">
+<use xlink:href="#stroke0_0_39"/>
+</mask>
+<path d="M10.7207 21.4414H52.9026C58.8235 21.4414 63.6233 16.6415 63.6233 10.7207C63.6233 4.79981 58.8235 0 52.9026 0H10.7207C4.79981 0 0 4.79981 0 10.7207C0 16.6415 4.79981 21.4414 10.7207 21.4414Z" stroke-width="0.5625" stroke="url(#paint0_linear_0_39)" mask="url(#stroke1_0_39)"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_39_clip_path" transform="translate(4.52813 4.52813)"><path d="M10.7207 0.140625H52.9023C58.7455 0.140625 63.4824 4.8775 63.4824 10.7207C63.4824 16.5639 58.7455 21.3008 52.9023 21.3008H10.7207C4.87751 21.3008 0.140637 16.5639 0.140625 10.7207C0.140625 4.8775 4.8775 0.140625 10.7207 0.140625Z"/>
+</clipPath><linearGradient id="paint0_linear_0_39" x1="1.58641e-06" y1="10.4481" x2="42.4451" y2="40.7037" gradientUnits="userSpaceOnUse">
+<stop stop-color="#999999" stop-opacity="0"/>
+<stop offset="0.725962" stop-color="#E3E3E3" stop-opacity="0.725962"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<path id="stroke0_0_39" d="M0 10.7207C0 4.79981 4.79981 0 10.7207 0H52.9026C58.8235 0 63.6233 4.79981 63.6233 10.7207C63.6233 16.6415 58.8235 21.4414 52.9026 21.4414H10.7207C4.79981 21.4414 0 16.6415 0 10.7207Z"/>
+</defs>
+</svg>

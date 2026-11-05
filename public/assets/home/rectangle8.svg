@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="51.403" height="24.2155" viewBox="0 0 51.403 24.2155" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<foreignObject x="-4.52812" y="-4.52812" width="60.4592" height="33.2718"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2.26px);clip-path:url(#bgblur_0_0_37_clip_path);height:100%;width:100%"></div></foreignObject><g id="Rectangle 6" data-figma-bg-blur-radius="4.52812">
+<use xlink:href="#stroke0_0_37" fill="#8D8599" fill-opacity="0.56"/>
+<mask id="stroke1_0_37" fill="white">
+<use xlink:href="#stroke0_0_37"/>
+</mask>
+<path d="M12.1078 24.2155H39.2952C45.9821 24.2155 51.4029 18.7947 51.4029 12.1078C51.4029 5.42083 45.9821 0 39.2952 0H12.1078C5.42084 0 0 5.42083 0 12.1078C0 18.7947 5.42084 24.2155 12.1078 24.2155Z" stroke-width="0.5625" stroke="url(#paint0_linear_0_37)" mask="url(#stroke1_0_37)"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_37_clip_path" transform="translate(4.52812 4.52812)"><path d="M12.1074 0.140625H39.2949C45.9041 0.140625 51.2625 5.49831 51.2627 12.1074C51.2627 18.7167 45.9042 24.0752 39.2949 24.0752H12.1074C5.49831 24.075 0.140625 18.7166 0.140625 12.1074C0.140816 5.49843 5.49843 0.140818 12.1074 0.140625Z"/>
+</clipPath><linearGradient id="paint0_linear_0_37" x1="1.2817e-06" y1="11.8" x2="41.0443" y2="32.7296" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#999999" stop-opacity="0"/>
+</linearGradient>
+<path id="stroke0_0_37" d="M0 12.1078C0 5.42083 5.42084 0 12.1078 0H39.2952C45.9821 0 51.403 5.42083 51.403 12.1078C51.403 18.7947 45.9821 24.2155 39.2952 24.2155H12.1078C5.42084 24.2155 0 18.7947 0 12.1078Z"/>
+</defs>
+</svg>

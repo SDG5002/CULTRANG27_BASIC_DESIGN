@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="141.525" height="213.075" viewBox="0 0 141.525 213.075" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="0" y="0" width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(0.45px);clip-path:url(#bgblur_0_0_26_clip_path);height:100%;width:100%"></div></foreignObject><mask id="stroke0_0_26" fill="white">
+<path d="M0 70.7624C0 31.6814 31.6815 0 70.7625 0C109.844 0 141.525 31.6815 141.525 70.7625V142.313C141.525 181.394 109.844 213.075 70.7625 213.075C31.6815 213.075 0 181.394 0 142.313V70.7624Z"/>
+</mask>
+<path id="OUTLINE" data-figma-bg-blur-radius="0.9" d="M70.7625 213.075C31.6815 213.075 0 181.394 0 142.313V70.7624C0 31.6814 31.6815 0 70.7625 0C109.844 0 141.525 31.6815 141.525 70.7625V142.313C141.525 181.394 109.844 213.075 70.7625 213.075Z" stroke-width="0.45" stroke="#C8AEAE" mask="url(#stroke0_0_26)"/>
+<defs>
+<clipPath id="bgblur_0_0_26_clip_path" transform="translate(0 0)"><path d="M70.7627 0.112305C109.782 0.112408 141.412 31.7439 141.412 70.7627V142.312C141.412 181.331 109.782 212.963 70.7627 212.963C31.7438 212.963 0.112305 181.331 0.112305 142.312V70.7627C0.112305 31.7438 31.7438 0.112305 70.7627 0.112305Z"/>
+</clipPath></defs>
+</svg>
