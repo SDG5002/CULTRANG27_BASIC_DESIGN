@@ -1,6 +1,7 @@
 // Figma: CULTRANG1 › /page-10 (Desktop 1280×742)
 import { Link } from 'react-router-dom'
 import Artboard from '../components/Artboard'
+import { useIsMobile } from '../components/useIsMobile'
 
 const imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny212 = "/assets/coding/whats-your-favorite-space-photo-v05-c4-z5-e79-mny213.png";
 const imgWatercolourWaveCloudBorder2 = "/assets/intro/watercolour-wave-cloud-border2.png";
@@ -112,7 +113,54 @@ export function IntroScene({ enterLink = true }) {
   )
 }
 
+// Hanging planets of the mobile hero: [image, x (% of width), thread length, size, drop delay]
+const HANGING = [
+  [imgGoldenWatercolorMoonSphere1, 19, 'clamp(90px,19svh,190px)', 'clamp(84px,24vw,170px)', 0.5],
+  [imgCelestialCrimsonAndGoldWatercolorPlanet1, 52, 'clamp(26px,5svh,60px)', 'clamp(130px,38vw,260px)', 0.15],
+  [imgWatercolourCelestialPlanetWithGoldenSpeckles1, 84, 'clamp(70px,14svh,150px)', 'clamp(84px,24vw,170px)', 0.85],
+]
+
+/** Mobile landing: planets hang from the top, the wordmark sits in the middle, the island floats on clouds below. */
+export function IntroMobile({ enterLink = true }) {
+  const Wordmark = enterLink ? Link : 'div'
+  return (
+    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-black text-white">
+      <img alt="" src={imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny212} className="pointer-events-none absolute inset-0 -z-10 size-full object-cover object-[60%_40%] opacity-60" />
+
+      {/* hanging planets */}
+      <div className="relative min-h-[32svh] flex-1" aria-hidden>
+        {HANGING.map(([src, x, thread, size, delay]) => (
+          <div key={src} className="planet-drop absolute top-0 -translate-x-1/2" style={{ left: `${x}%`, animationDelay: `${delay}s` }}>
+            <div className="planet-sway flex flex-col items-center" style={{ transformOrigin: '50% 0', animationDelay: `${delay + 0.9}s` }}>
+              <span className="w-px bg-white/90" style={{ height: thread }} />
+              <img alt="" src={src} className="object-contain" style={{ width: size, height: size }} />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* wordmark */}
+      <Wordmark {...(enterLink ? { to: '/page', 'aria-label': 'Enter CULTRANG 2027' } : {})} className="relative mx-auto block px-[16px] pt-[8px] text-center">
+        <span className="block text-right font-['Kalnia'] text-[clamp(18px,5.4vw,30px)] leading-none" style={{ fontVariationSettings: '"wdth" 100' }}>
+          2027
+        </span>
+        <span className="block font-['Monoton'] text-[clamp(42px,13.4vw,92px)] leading-[1.15]">CULTRANG</span>
+        <span className="mt-[6px] block font-['Kalnia'] text-[clamp(12px,3.7vw,20px)] tracking-[0.06em]" style={{ fontVariationSettings: '"wdth" 100' }}>
+          CONSTELLATION OF CULTURES
+        </span>
+      </Wordmark>
+
+      {/* island on the clouds */}
+      <div className="pointer-events-none relative mt-[2svh] h-[clamp(210px,36svh,420px)]" aria-hidden>
+        <img alt="" src={imgChatGptImageSep212026044209Pm1} className="absolute bottom-[18%] left-[-4%] w-[min(70vw,440px)] object-contain" />
+        <img alt="" src={imgWatercolourWaveCloudBorder2} className="absolute bottom-[-8%] left-1/2 w-[max(170%,720px)] max-w-none -translate-x-1/2 object-contain" />
+      </div>
+    </section>
+  )
+}
+
 export default function Intro() {
+  if (useIsMobile()) return <IntroMobile />
   return (
     <Artboard height={742}>
       <IntroScene />

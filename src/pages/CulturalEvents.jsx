@@ -2,6 +2,8 @@
 // Same layout as /page-6 (Technical Events) with its own title and floating island.
 import { Link } from 'react-router-dom'
 import Artboard from '../components/Artboard'
+import EventCategoryMobile from '../components/EventCategoryMobile'
+import { useIsMobile } from '../components/useIsMobile'
 
 const imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny213 = "/assets/coding/whats-your-favorite-space-photo-v05-c4-z5-e79-mny213.png";
 const imgCulturalArtsStageOnFloatingIsland1 = "/assets/cultural-events/cultural-arts-stage-on-floating-island1.png";
@@ -12,6 +14,7 @@ const imgConstellationLines = "/assets/technical-events/constellation-lines.svg"
 const imgConstellationDots = "/assets/technical-events/constellation-dots.svg";
 
 export default function CulturalEvents() {
+  if (useIsMobile()) return <EventCategoryMobile title="CULTURAL EVENTS" island={imgCulturalArtsStageOnFloatingIsland1} />
   return (
     <Artboard height={1692}>
       <div className="bg-white relative size-full" data-node-id="2:438" data-name="Desktop">

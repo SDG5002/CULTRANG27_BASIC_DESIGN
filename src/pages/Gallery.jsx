@@ -1,9 +1,12 @@
 // Figma: CULTRANG1 › /page-15 (Desktop 1280×696) — the GALLERY page.
 // Photos run through the horizontal film strip, the wooden reel spins as it feeds the
 // strip, and the projector plays the gallery video on the cinema screen.
-import Artboard from '../components/Artboard'
+import { useLayoutEffect, useState } from 'react'
+import Artboard, { DESIGN_WIDTH } from '../components/Artboard'
 import { PhotoFilmstrip, ProjectedVideo } from '../components/GalleryReel'
 import { NAV_HEIGHT } from '../components/SiteNav'
+import GalleryMobile from '../components/GalleryMobile'
+import { useIsMobile } from '../components/useIsMobile'
 
 const imgCrimsonWispsInTheDarkCosmos1 = '/assets/event-reel/crimson-wisps-in-the-dark-cosmos1.png'
 const imgVintageOutdoorCinemaScreen1 = '/assets/event-reel/vintage-outdoor-cinema-screen1.png'
@@ -20,7 +23,39 @@ function GalleryBackdrop() {
   )
 }
 
+const FRAME_H = 696
+const REEL_SIZE = 270 // design px
+const REEL_OFFSCREEN = 0.1 // share of the reel hanging past the right edge of the window
+const STRIP_INTO_REEL = 0.4 // the film strip ends this far across the reel (short of the hub hole)
+const STRIP_LEFT = -700
+
+/**
+ * x of the window's right edge in design px. The frame is scaled to fit (contain) below the navbar and
+ * centred, so on wide windows there is extra room beside it; this mirrors Artboard's own maths.
+ */
+function useWindowRightEdge() {
+  const measure = () => {
+    if (typeof window === 'undefined') return DESIGN_WIDTH
+    const w = document.documentElement.clientWidth
+    const widthScale = w / DESIGN_WIDTH
+    const scale = Math.min(widthScale, (window.innerHeight - NAV_HEIGHT * widthScale) / FRAME_H)
+    return DESIGN_WIDTH + (w - DESIGN_WIDTH * scale) / 2 / scale
+  }
+  const [right, setRight] = useState(measure)
+  useLayoutEffect(() => {
+    const update = () => setRight(measure())
+    update()
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
+  }, [])
+  return right
+}
+
 function GalleryScene() {
+  const windowRight = useWindowRightEdge()
+  const reelLeft = windowRight - REEL_SIZE * (1 - REEL_OFFSCREEN)
+  const stripRight = reelLeft + REEL_SIZE * STRIP_INTO_REEL
+
   return (
     <div className="gallery-soft-light relative size-full" data-node-id="18:51" data-name="Desktop">
       {/* Cinema screen */}
@@ -49,11 +84,18 @@ function GalleryScene() {
       </div>
 
       {/* Horizontal film strip (replaces the two static strips 18:59 / 18:60) — photos run through it.
-          It starts beyond the left edge and ends under the reel hub, so the film feeds into the reel. */}
-      <PhotoFilmstrip src={imgVintageSepiaFilmstripFrame2} height={324} width={1910} secondsPerTile={5.2} style={{ left: -700, top: -72.2 }} />
+          It starts beyond the left edge and ends 40% of the way across the reel, so the film feeds into
+          the reel while the hole in the hub stays clear (only the background shows through it). */}
+      <PhotoFilmstrip
+        src={imgVintageSepiaFilmstripFrame2}
+        height={324}
+        width={stripRight - STRIP_LEFT}
+        secondsPerTile={5.2}
+        style={{ left: STRIP_LEFT, top: -72.2 }}
+      />
 
-      {/* Wooden film reel feeding the strip — spins continuously */}
-      <div className="absolute h-[267px] right-[-64px] top-[-30px] w-[270px]" data-node-id="18:61" data-name="Vintage Wooden Film Reel 1">
+      {/* Wooden film reel feeding the strip — spins continuously, 10% of it past the window's right edge */}
+      <div className="absolute h-[267px] top-[-30px]" style={{ left: reelLeft, width: REEL_SIZE }} data-node-id="18:61" data-name="Vintage Wooden Film Reel 1">
         <img alt="" className="reel-spin absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgVintageWoodenFilmReel1} />
       </div>
     </div>
@@ -61,6 +103,7 @@ function GalleryScene() {
 }
 
 export default function Gallery() {
+  if (useIsMobile()) return <GalleryMobile />
   return (
     <Artboard
       height={696}

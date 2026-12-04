@@ -9,7 +9,15 @@ import Intro from './pages/Intro'
 import EventReel from './pages/EventReel'
 import Taurus from './pages/Taurus'
 import Gallery from './pages/Gallery'
+import Sponsors from './pages/Sponsors'
+import Contact from './pages/Contact'
+import About from './pages/About'
+import Page24 from './pages/Page24'
+import Page26 from './pages/Page26'
+import Page27 from './pages/Page27'
+import Page28 from './pages/Page28'
 import SiteNav from './components/SiteNav'
+import { useIsMobile } from './components/useIsMobile'
 
 // Route paths match the page names in the CULTRANG1 Figma site.
 const PAGES = [
@@ -22,6 +30,13 @@ const PAGES = [
   { path: '/page-13', label: 'Taurus banner', element: <Taurus /> },
   { path: '/page-15', label: 'Gallery', element: <Gallery /> },
   { path: '/page-18', label: 'Cultural events', element: <CulturalEvents /> },
+  { path: '/page-19', label: 'About', element: <About /> },
+  { path: '/page-22', label: 'Sponsors', element: <Sponsors /> },
+  { path: '/contact', label: 'Contact', element: <Contact /> },
+  { path: '/page-24', label: 'Merch', element: <Page24 /> },
+  { path: '/page-26', label: 'Events system', element: <Page26 /> },
+  { path: '/page-27', label: 'Constellation CTA', element: <Page27 /> },
+  { path: '/page-28', label: 'Enter 3D', element: <Page28 /> },
 ]
 
 function ScrollToTop() {
@@ -35,6 +50,8 @@ function ScrollToTop() {
 /** Small floating switcher so every page is one click away in the demo. */
 function DemoPageSwitcher() {
   const [open, setOpen] = useState(false)
+  // On phones the same list lives at the bottom of the menu, so nothing floats over the content.
+  if (useIsMobile()) return null
   return (
     <div className="fixed bottom-4 left-4 z-50 font-sans text-sm">
       {open && (
@@ -71,7 +88,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <SiteNav />
+      <SiteNav pages={PAGES} />
       <Routes>
         <Route path="/" element={<Navigate to="/page" replace />} />
         {PAGES.map((p) => (

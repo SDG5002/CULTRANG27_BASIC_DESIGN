@@ -1,239 +1,171 @@
-// Figma: CULTRANG1 › /page-7 (Desktop 1280×1692)
+// /page-7 — event category page (Coding). Same look as the Figma frame, but laid out in normal flow so it
+// grows with any number of events: the space background is generated in CSS and tiles endlessly, and the
+// event cards are rendered from a list (swap EVENTS for data from the backend).
 import { Link } from 'react-router-dom'
-import Artboard from '../components/Artboard'
+import { useDesignScale } from '../components/Artboard'
+import { useIsMobile } from '../components/useIsMobile'
 
-const imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny213 = "/assets/coding/whats-your-favorite-space-photo-v05-c4-z5-e79-mny213.png";
-const imgChatGptImageSep252026021918Pm1 = "/assets/coding/chat-gpt-image-sep252026021918-pm1.png";
-const imgChatGptImageSep252026011150Pm7 = "/assets/coding/chat-gpt-image-sep252026011150-pm7.png";
-const imgChatGptImageSep252026032149Pm1 = "/assets/coding/chat-gpt-image-sep252026032149-pm1.png";
-const imgChatGptImageSep212026034052Pm2 = "/assets/coding/chat-gpt-image-sep212026034052-pm2.png";
-const imgChatGptImageSep212026034114Pm2 = "/assets/coding/chat-gpt-image-sep212026034114-pm2.png";
-const imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny214 = "/assets/coding/whats-your-favorite-space-photo-v05-c4-z5-e79-mny214.svg";
-const imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny215 = "/assets/coding/whats-your-favorite-space-photo-v05-c4-z5-e79-mny215.svg";
-const imgEllipse17 = "/assets/coding/ellipse17.svg";
-const imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny216 = "/assets/coding/whats-your-favorite-space-photo-v05-c4-z5-e79-mny216.svg";
-const imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny217 = "/assets/coding/whats-your-favorite-space-photo-v05-c4-z5-e79-mny217.svg";
-const imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny218 = "/assets/coding/whats-your-favorite-space-photo-v05-c4-z5-e79-mny218.svg";
-const imgEllipse19 = "/assets/coding/ellipse19.svg";
+const A = '/assets/coding/'
+const imgSpacePhoto = `${A}whats-your-favorite-space-photo-v05-c4-z5-e79-mny213.png` // used inside the pills only
+const imgPlanet = `${A}chat-gpt-image-sep252026011150-pm7.png`
+const imgEarth = `${A}chat-gpt-image-sep212026034114-pm2.png`
+const imgOrbit = `${A}ellipse19.svg`
+const imgTeamRing = `${A}ellipse17.svg`
 
 const DESCRIPTION =
   'CodeRush is a fast-paced competitive programming duel where participants compete in 1v1 knockout rounds. Each round features a single problem (rated 800–1600 on the Codeforces scale), and the first person to solve it correctly and pass all test cases advances.'
 
-/** Gradient pill button (RULE BOOK / REGISTER) — clickable overlay on the artwork. */
-function PillLink({ to, label, left, top, width }) {
-  if (!to) {
-    return (
-      <button
-        type="button"
-        aria-label={label}
-        className="hotspot"
-        style={{ left, top, width, height: 65 }}
-      />
-    )
+/**
+ * Event shape (what the backend should send):
+ *   { id, title, description, poster, teamSize, rulebookUrl?, registerTo? }
+ * rulebookUrl: external link (PDF); registerTo: in-app route.
+ */
+export const CODING_EVENTS = [
+  { id: 'code-rush', title: 'CODE RUSH', description: DESCRIPTION, poster: `${A}chat-gpt-image-sep252026021918-pm1.png`, teamSize: '1 Member', registerTo: '/page-4' },
+  { id: 'fizzbuzz', title: 'FIZZBUZZ', description: DESCRIPTION, poster: `${A}chat-gpt-image-sep252026032149-pm1.png`, teamSize: '2 Member', registerTo: '/page-4' },
+]
+
+const RANCHO = "font-['Rancho'] leading-[normal] text-white"
+const GLASS = 'bg-[rgba(217,217,217,0.04)] backdrop-blur-[2px]'
+
+/* ---------- endlessly tiling space background (no fixed-size image) ---------- */
+function starTile(size, count, seed, maxR, minO) {
+  let s = seed
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647
+  let dots = ''
+  for (let i = 0; i < count; i++) {
+    const r = (rnd() * maxR + 0.25).toFixed(2)
+    const o = (minO + rnd() * (1 - minO)).toFixed(2)
+    dots += `<circle cx="${(rnd() * size).toFixed(1)}" cy="${(rnd() * size).toFixed(1)}" r="${r}" fill="#fff" opacity="${o}"/>`
   }
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">${dots}</svg>`)}")`
+}
+const SPACE_BG = {
+  backgroundColor: '#07050f',
+  backgroundImage: [
+    starTile(420, 140, 11, 0.6, 0.25), // fine dust
+    starTile(900, 60, 29, 1.1, 0.4), // brighter stars
+    // nebula glow, repeating every 1400px down the page
+    'radial-gradient(38% 22% at 12% 30%, rgba(78, 70, 170, 0.28), transparent 70%)',
+    'radial-gradient(34% 20% at 88% 62%, rgba(120, 60, 160, 0.22), transparent 70%)',
+    'radial-gradient(30% 16% at 45% 92%, rgba(50, 90, 170, 0.18), transparent 70%)',
+  ].join(','),
+  backgroundSize: '420px 420px, 900px 900px, 100% 1400px, 100% 1400px, 100% 1400px',
+  backgroundRepeat: 'repeat, repeat, repeat-y, repeat-y, repeat-y',
+}
+
+/** RULE BOOK / REGISTER pill: space photo inside a rounded pill. */
+function Pill({ label, width, to, href, ariaLabel, className = 'h-[65px] text-[36px]' }) {
+  const cls = `ui-link relative flex items-center justify-center overflow-hidden rounded-full ${RANCHO} ${className}`
+  const style = { width, backgroundImage: `url("${imgSpacePhoto}")`, backgroundSize: '1400px auto', backgroundPosition: '45% 52%' }
+  const inner = <span className="relative">{label}</span>
+  if (to) return <Link to={to} aria-label={ariaLabel} className={cls} style={style}>{inner}</Link>
+  if (href) return <a href={href} target="_blank" rel="noreferrer" aria-label={ariaLabel} className={cls} style={style}>{inner}</a>
+  return <button type="button" aria-label={ariaLabel} className={cls} style={style}>{inner}</button>
+}
+
+function EventCard({ event }) {
   return (
-    <Link
-      to={to}
-      aria-label={label}
-      className="hotspot"
-      style={{ left, top, width, height: 65 }}
-    />
+    <article className={`relative w-[964px] rounded-[12px] border border-white/75 px-[56px] pt-[27px] pb-[34px] ${GLASS}`}>
+      <h2 className={`w-[367px] text-center text-[52px] ${RANCHO}`}>{event.title}</h2>
+      <div className="mt-[16px] flex items-start justify-between">
+        <div className="flex w-[533px] flex-col">
+          <div className={`min-h-[283px] rounded-[12px] px-[27px] pt-[24px] pb-[28px] ${GLASS}`}>
+            <h3 className={`text-[43px] ${RANCHO}`}>Description</h3>
+            <p className={`mt-[14px] text-justify text-[27px] ${RANCHO}`}>{event.description}</p>
+          </div>
+          <div className="mt-[34px] flex gap-[26px]">
+            <Pill label="RULE BOOK" width={235} href={event.rulebookUrl} ariaLabel={`${event.title} rule book`} />
+            <Pill label="REGISTER" width={279} to={event.registerTo} ariaLabel={`Register for ${event.title}`} />
+          </div>
+        </div>
+        <div className="mr-[-27px] flex w-[273px] flex-col items-center">
+          <div className={`flex h-[284px] w-full items-center justify-center rounded-t-[12px] rounded-br-[3px] ${GLASS}`}>
+            <img src={event.poster} alt={`${event.title} poster`} loading="lazy" className="h-[235px] w-[228px] object-cover" />
+          </div>
+          <div className="relative mt-[-16px] flex h-[120px] w-[273px] flex-col items-center justify-center">
+            <img src={imgTeamRing} alt="" aria-hidden className="pointer-events-none absolute inset-0 size-full" />
+            <p className={`relative text-center text-[26px] ${RANCHO}`}>
+              TEAM SIZE
+              <br />
+              {event.teamSize}
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
   )
 }
 
-export default function Coding() {
+/** Mobile card: title and team-size chip, the poster full width, the description, then both pills. */
+function MobileEventCard({ event }) {
   return (
-    <Artboard height={1692}>
-      <div className="bg-white relative size-full" data-node-id="2:3" data-name="Desktop">
-        <div className="absolute bg-black inset-[0_0_-33px_-59px]" data-node-id="2:4" />
-        <div className="-translate-y-1/2 absolute aspect-[2560/1600] left-0 opacity-62 right-[-1050px] top-[calc(50%+188px)]" data-node-id="2:5" data-name="whats-your-favorite-space-photo-v0-5c4z5e79mny21 3">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny213} />
-        </div>
-        <div className="absolute aspect-[2351.8662603348494/1491.2546805087477] flex items-center justify-center left-[-286px] right-[-785.87px] top-[-1172px]" data-node-id="2:6" style={{ containerType: "size" }}>
-          <div className="flex-none h-[hypot(-0.941191cqw,-97.6246cqh)] rotate-[179.13deg] w-[hypot(-99.0588cqw,2.37538cqh)]">
-            <div className="opacity-62 relative size-full" data-name="whats-your-favorite-space-photo-v0-5c4z5e79mny21 5">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny213} />
-            </div>
-          </div>
-        </div>
-        <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Redressed'] h-[88px] leading-[normal] left-[calc(50%+14.5px)] not-italic text-[110px] text-center text-white top-[calc(50%-738px)] w-[719px]" data-node-id="2:7">
-          CODING
+    <article className={`rounded-[22px] border border-white/40 p-[16px] pb-[18px] ${GLASS}`}>
+      <div className="flex items-start justify-between gap-[12px]">
+        <h2 className={`text-[clamp(34px,10vw,46px)] ${RANCHO}`}>{event.title}</h2>
+        <p className={`mt-[6px] shrink-0 rounded-full border border-white/35 px-[12px] py-[4px] text-center text-[17px] leading-[1.1] ${RANCHO}`}>
+          {event.teamSize}
         </p>
-        <div className="absolute contents left-[157px] top-[388px]" data-node-id="2:9">
-          <div className="absolute contents left-[222px] top-[494px]" data-node-id="2:10" data-name="Mask group">
-            <div className="absolute flex h-[506.25px] items-center justify-center right-[273.79px] top-[327.66px] w-[1190.132px]" data-node-id="2:12">
-              <div className="-scale-y-100 flex-none rotate-180">
-                <div className="h-[506.25px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[250.212px_166.342px] mask-size-[534px_267px] opacity-19 relative w-[1190.132px]" style={{ maskImage: `url("${imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny214}")` }} data-name="whats-your-favorite-space-photo-v0-5c4z5e79mny21 3">
-                  <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                    <img alt="" className="absolute h-[627.63%] left-[-102.47%] max-w-none top-[-387.28%] w-[380.62%]" src={imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny213} />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="absolute backdrop-blur-[2px] bg-[rgba(217,217,217,0.04)] border border-[rgba(255,255,255,0.71)] border-solid h-[513px] left-[167px] rounded-[12px] top-[388px] w-[964px]" data-node-id="2:13" />
-          <div className="absolute backdrop-blur-[2px] bg-[rgba(217,217,217,0.04)] h-[283px] left-[223px] rounded-[12px] top-[486px] w-[533px]" data-node-id="2:14" />
-          <p className="[word-break:break-word] absolute font-['Rancho'] h-[238px] leading-[normal] left-[250px] not-italic text-[27px] text-justify text-white top-[534px] w-[462px]" data-node-id="2:15">
-            <br aria-hidden />
-            {DESCRIPTION}
-          </p>
-          <p className="[word-break:break-word] absolute font-['Rancho'] h-[39px] leading-[normal] left-[248px] not-italic text-[43px] text-justify text-white top-[510px] w-[221px]" data-node-id="2:16">
-            Description
-          </p>
-          <div className="absolute contents right-[202px] top-[494px]" data-node-id="2:17" data-name="Mask group">
-            <div className="absolute flex h-[366.687px] items-center justify-center right-[-52.72px] top-[399.71px] w-[862.036px]" data-node-id="2:19">
-              <div className="-scale-y-100 flex-none rotate-180">
-                <div className="h-[366.687px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[254.716px_94.285px] mask-size-[273px_274px] opacity-20 relative w-[862.036px]" style={{ maskImage: `url("${imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny215}")` }} data-name="whats-your-favorite-space-photo-v0-5c4z5e79mny21 3">
-                  <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                    <img alt="" className="absolute h-[627.63%] left-[-102.47%] max-w-none top-[-387.28%] w-[380.62%]" src={imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny213} />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="absolute h-[120px] left-[805px] top-[754px] w-[273px]" data-node-id="2:20">
-            <div className="absolute inset-[0_-0.18%_-0.42%_-0.18%]">
-              <img alt="" className="block max-w-none size-full" src={imgEllipse17} />
-            </div>
-          </div>
-          <div className="absolute backdrop-blur-[2px] bg-[rgba(217,217,217,0.04)] h-[284px] right-[202px] rounded-br-[3px] rounded-tl-[12px] rounded-tr-[12px] top-[486px] w-[273px]" data-node-id="2:21" />
-          <div className="absolute h-[235px] right-[224px] top-[510px] w-[228px]" data-node-id="2:22" data-name="ChatGPT Image Sep 25, 2026, 02_19_18 PM 1">
-            <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgChatGptImageSep252026021918Pm1} />
-          </div>
-          <div className="-translate-x-1/2 absolute contents left-[calc(50%-299.5px)] top-[803px]" data-node-id="2:23" data-name="Mask group">
-            <div className="absolute flex h-[174.828px] items-center justify-center right-[768.26px] top-[739.1px] w-[411px]" data-node-id="2:25">
-              <div className="-scale-y-100 flex-none rotate-180">
-                <div className="h-[174.828px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[53.739px_63.896px] mask-size-[235px_64.686px] relative w-[411px]" style={{ maskImage: `url("${imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny216}")` }} data-name="whats-your-favorite-space-photo-v0-5c4z5e79mny21 3">
-                  <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                    <img alt="" className="absolute h-[627.63%] left-[-102.47%] max-w-none top-[-387.28%] w-[380.62%]" src={imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny213} />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="-translate-x-1/2 absolute contents left-[calc(50%-16.5px)] top-[803px]" data-node-id="2:26" data-name="Mask group">
-            <div className="absolute flex h-[262.367px] items-center justify-center right-[474.56px] top-[730.87px] w-[616.793px]" data-node-id="2:28">
-              <div className="-scale-y-100 flex-none rotate-180">
-                <div className="h-[262.367px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[42.436px_72.133px] mask-size-[279px_64.686px] relative w-[616.793px]" style={{ maskImage: `url("${imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny217}")` }} data-name="whats-your-favorite-space-photo-v0-5c4z5e79mny21 3">
-                  <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                    <img alt="" className="absolute h-[627.63%] left-[-102.47%] max-w-none top-[-387.28%] w-[380.62%]" src={imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny213} />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Rancho'] h-[42px] leading-[normal] left-[340.5px] not-italic text-[36px] text-center text-white top-[814px] w-[185px]" data-node-id="2:29">
-            RULE BOOK
-          </p>
-          <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Rancho'] h-[42px] leading-[normal] left-[627.5px] not-italic text-[36px] text-center text-white top-[814px] w-[185px]" data-node-id="2:30">
-            REGISTER
-          </p>
-          <div className="-translate-x-1/2 [word-break:break-word] absolute font-['Rancho'] h-[90px] leading-[0] left-[941.5px] not-italic text-[26px] text-center text-white top-[792px] w-[185px] whitespace-pre-wrap" data-node-id="2:31">
-            <p className="leading-[normal] mb-0">{`TEAM SIZE  `}</p>
-            <p className="leading-[normal]">1 Member</p>
-          </div>
-          <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Rancho'] h-[55px] leading-[normal] left-[340.5px] not-italic text-[52px] text-center text-white top-[415px] w-[367px]" data-node-id="2:32">
-            CODE RUSH
-          </p>
-        </div>
-        <div className="absolute h-[293px] opacity-20 right-[-77px] top-[-70px] w-[301px]" data-node-id="2:33" data-name="ChatGPT Image Sep 25, 2026, 01_11_50 PM 7">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgChatGptImageSep252026011150Pm7} />
-        </div>
-        <div className="absolute backdrop-blur-[2px] bg-[rgba(217,217,217,0.04)] border border-[rgba(255,255,255,0.83)] border-solid h-[513px] left-[167px] rounded-[12px] top-[1066px] w-[964px]" data-node-id="2:34" />
-        <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Rancho'] h-[55px] leading-[normal] left-[313.5px] not-italic text-[52px] text-center text-white top-[1093px] w-[367px]" data-node-id="2:35">
-          FIZZBUZZ
-        </p>
-        <div className="absolute backdrop-blur-[2px] bg-[rgba(217,217,217,0.04)] h-[283px] left-[223px] rounded-[12px] top-[1164px] w-[533px]" data-node-id="2:36" />
-        <div className="absolute backdrop-blur-[2px] bg-[rgba(217,217,217,0.04)] h-[284px] right-[202px] rounded-br-[3px] rounded-tl-[12px] rounded-tr-[12px] top-[1164px] w-[273px]" data-node-id="2:37" />
-        <div className="absolute contents left-[222px] top-[1165px]" data-node-id="2:38" data-name="Mask group">
-          <div className="absolute flex h-[520.276px] items-center justify-center right-[257.3px] top-[996.52px] w-[1223.106px]" data-node-id="2:40">
-            <div className="-scale-y-100 flex-none rotate-180">
-              <div className="h-[520.276px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[266.699px_168.48px] mask-size-[534px_282px] opacity-19 relative w-[1223.106px]" style={{ maskImage: `url("${imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny218}")` }} data-name="whats-your-favorite-space-photo-v0-5c4z5e79mny21 3">
-                <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                  <img alt="" className="absolute h-[627.63%] left-[-102.47%] max-w-none top-[-387.28%] w-[380.62%]" src={imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny213} />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="absolute contents right-[202px] top-[1165px]" data-node-id="2:41" data-name="Mask group">
-          <div className="absolute flex h-[366.687px] items-center justify-center right-[-52.72px] top-[1070.71px] w-[862.036px]" data-node-id="2:43">
-            <div className="-scale-y-100 flex-none rotate-180">
-              <div className="h-[366.687px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[254.716px_94.285px] mask-size-[273px_274px] opacity-20 relative w-[862.036px]" style={{ maskImage: `url("${imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny215}")` }} data-name="whats-your-favorite-space-photo-v0-5c4z5e79mny21 3">
-                <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                  <img alt="" className="absolute h-[627.63%] left-[-102.47%] max-w-none top-[-387.28%] w-[380.62%]" src={imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny213} />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p className="[word-break:break-word] absolute font-['Rancho'] h-[39px] leading-[normal] left-[248px] not-italic text-[43px] text-justify text-white top-[1188px] w-[221px]" data-node-id="2:44">
-          Description
-        </p>
-        <p className="[word-break:break-word] absolute font-['Rancho'] h-[238px] leading-[normal] left-[250px] not-italic text-[27px] text-justify text-white top-[1212px] w-[462px]" data-node-id="2:45">
-          <br aria-hidden />
-          {DESCRIPTION}
-        </p>
-        <div className="absolute h-[120px] left-[805px] top-[1432px] w-[273px]" data-node-id="2:46">
-          <div className="absolute inset-[0_-0.18%_-0.42%_-0.18%]">
-            <img alt="" className="block max-w-none size-full" src={imgEllipse17} />
-          </div>
-        </div>
-        <div className="-translate-x-1/2 [word-break:break-word] absolute font-['Rancho'] h-[90px] leading-[0] left-[941.5px] not-italic text-[26px] text-center text-white top-[1470px] w-[185px] whitespace-pre-wrap" data-node-id="2:47">
-          <p className="leading-[normal] mb-0">{`TEAM SIZE  `}</p>
-          <p className="leading-[normal]">2 Member</p>
-        </div>
-        <div className="-translate-x-1/2 absolute contents left-[calc(50%-299.5px)] top-[1481px]" data-node-id="2:48" data-name="Mask group">
-          <div className="absolute flex h-[174.828px] items-center justify-center right-[768.26px] top-[1417.1px] w-[411px]" data-node-id="2:50">
-            <div className="-scale-y-100 flex-none rotate-180">
-              <div className="h-[174.828px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[53.739px_63.896px] mask-size-[235px_64.686px] relative w-[411px]" style={{ maskImage: `url("${imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny216}")` }} data-name="whats-your-favorite-space-photo-v0-5c4z5e79mny21 3">
-                <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                  <img alt="" className="absolute h-[627.63%] left-[-102.47%] max-w-none top-[-387.28%] w-[380.62%]" src={imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny213} />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="-translate-x-1/2 absolute contents left-[calc(50%-16.5px)] top-[1481px]" data-node-id="2:51" data-name="Mask group">
-          <div className="absolute flex h-[262.367px] items-center justify-center right-[474.56px] top-[1408.87px] w-[616.793px]" data-node-id="2:53">
-            <div className="-scale-y-100 flex-none rotate-180">
-              <div className="h-[262.367px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[42.436px_72.133px] mask-size-[279px_64.686px] relative w-[616.793px]" style={{ maskImage: `url("${imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny217}")` }} data-name="whats-your-favorite-space-photo-v0-5c4z5e79mny21 3">
-                <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                  <img alt="" className="absolute h-[627.63%] left-[-102.47%] max-w-none top-[-387.28%] w-[380.62%]" src={imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny213} />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Rancho'] h-[42px] leading-[normal] left-[340.5px] not-italic text-[36px] text-center text-white top-[1492px] w-[185px]" data-node-id="2:54">
-          RULE BOOK
-        </p>
-        <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Rancho'] h-[42px] leading-[normal] left-[627.5px] not-italic text-[36px] text-center text-white top-[1492px] w-[185px]" data-node-id="2:55">
-          REGISTER
-        </p>
-        <div className="absolute h-[235px] left-[827px] top-[1185px] w-[229px]" data-node-id="2:56" data-name="ChatGPT Image Sep 25, 2026, 03_21_49 PM 1">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgChatGptImageSep252026032149Pm1} />
-        </div>
-        <div className="absolute flex h-[191.409px] items-center justify-center left-[426px] top-[87px] w-[470.299px]" data-node-id="2:57">
-          <div className="-scale-y-100 flex-none rotate-[-16.74deg]">
-            <div className="h-[57.345px] relative w-[473.865px]">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse19} />
-            </div>
-          </div>
-        </div>
-        <div className="absolute h-[48px] left-[877px] opacity-25 top-[583px] w-[64px]" data-node-id="2:58" data-name="ChatGPT Image Sep 21, 2026, 03_40_52 PM 2">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgChatGptImageSep212026034052Pm2} />
-        </div>
-        <div className="absolute opacity-50 right-[427px] size-[25px] top-[96px]" data-node-id="2:59" data-name="ChatGPT Image Sep 21, 2026, 03_41_14 PM 2">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgChatGptImageSep212026034114Pm2} />
-        </div>
-
-        {/* RULE BOOK / REGISTER pills (UI only) */}
-        <PillLink label="Code Rush rule book" left={223} top={803} width={235} />
-        <PillLink to="/page-4" label="Register for Code Rush" left={484} top={803} width={279} />
-        <PillLink label="FizzBuzz rule book" left={223} top={1481} width={235} />
-        <PillLink to="/page-4" label="Register for FizzBuzz" left={484} top={1481} width={279} />
       </div>
-    </Artboard>
+      <div className={`mt-[12px] rounded-[16px] p-[10px] ${GLASS}`}>
+        <img src={event.poster} alt={`${event.title} poster`} loading="lazy" className="aspect-square w-full rounded-[10px] object-cover" />
+      </div>
+      <div className={`mt-[12px] rounded-[16px] px-[16px] pb-[16px] pt-[12px] ${GLASS}`}>
+        <h3 className={`text-[28px] ${RANCHO}`}>Description</h3>
+        <p className={`mt-[6px] text-[19px] !leading-[1.4] ${RANCHO} text-white/90`}>{event.description}</p>
+      </div>
+      <div className="mt-[16px] grid grid-cols-2 gap-[10px]">
+        <Pill label="RULE BOOK" href={event.rulebookUrl} ariaLabel={`${event.title} rule book`} className="h-[54px] text-[25px]" />
+        <Pill label="REGISTER" to={event.registerTo} ariaLabel={`Register for ${event.title}`} className="h-[54px] text-[25px]" />
+      </div>
+    </article>
+  )
+}
+
+function CodingMobile({ title, events }) {
+  return (
+    <main className="relative overflow-hidden px-[16px] pb-[64px] pt-[84px]" style={SPACE_BG}>
+      <img src={imgPlanet} alt="" aria-hidden className="pointer-events-none absolute right-[-70px] top-[20px] w-[220px] opacity-20" />
+      <header className="relative mx-auto flex h-[150px] max-w-[560px] items-center justify-center">
+        <img src={imgOrbit} alt="" aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 w-[min(86vw,420px)] max-w-none -translate-x-1/2 -translate-y-1/2 -scale-y-100 rotate-[-16.74deg]" />
+        <h1 className="relative font-['Redressed'] text-[clamp(64px,20vw,104px)] leading-none text-white">{title}</h1>
+      </header>
+      <div className="mx-auto mt-[24px] flex max-w-[560px] flex-col gap-[28px]">
+        {events.map((ev) => (
+          <MobileEventCard key={ev.id} event={ev} />
+        ))}
+      </div>
+    </main>
+  )
+}
+
+export default function Coding({ title = 'CODING', events = CODING_EVENTS }) {
+  // Laid out on a 1280px-wide design and scaled to the window, like the site's other pages.
+  const zoom = useDesignScale(1280)
+  const isMobile = useIsMobile()
+  if (isMobile) return <CodingMobile title={title} events={events} />
+  return (
+    <main className="relative overflow-hidden" style={SPACE_BG}>
+      <div className="relative w-[1280px]" style={{ zoom, minHeight: `calc(100vh / ${zoom})` }}>
+        {/* header: planet, orbit and title */}
+        <div className="pointer-events-none absolute right-[-77px] top-[-70px] h-[293px] w-[301px] opacity-20" aria-hidden>
+          <img src={imgPlanet} alt="" className="size-full object-cover" />
+        </div>
+        <div className="pointer-events-none absolute left-[426px] top-[87px] flex h-[191.4px] w-[470.3px] items-center justify-center" aria-hidden>
+          <img src={imgOrbit} alt="" className="h-[57.3px] w-[473.9px] -scale-y-100 rotate-[-16.74deg]" />
+        </div>
+        <img src={imgEarth} alt="" aria-hidden className="pointer-events-none absolute right-[427px] top-[96px] size-[25px] object-cover opacity-50" />
+        <h1 className={`relative mx-auto w-[719px] translate-x-[14.5px] pt-[108px] text-center font-['Redressed'] text-[110px] leading-[88px] text-white`}>
+          {title}
+        </h1>
+
+        {/* events: any number, stacked */}
+        <div className="flex flex-col items-center gap-[165px] pt-[192px] pb-[113px]">
+          {events.map((ev) => (
+            <EventCard key={ev.id} event={ev} />
+          ))}
+        </div>
+      </div>
+    </main>
   )
 }

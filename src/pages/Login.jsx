@@ -1,6 +1,7 @@
 // Figma: CULTRANG1 › /page-4 (Desktop 1280×742)
 import { useNavigate } from 'react-router-dom'
 import Artboard from '../components/Artboard'
+import { useIsMobile } from '../components/useIsMobile'
 
 const imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny212 = "/assets/coding/whats-your-favorite-space-photo-v05-c4-z5-e79-mny213.png";
 const imgChatGptImageSep212026044209Pm1 = "/assets/home/hero-floating-island.png";
@@ -8,9 +9,49 @@ const imgChatGptImageSep212026044551Pm1 = "/assets/login/chat-gpt-image-sep21202
 const imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny213 = "/assets/login/whats-your-favorite-space-photo-v05-c4-z5-e79-mny213.svg";
 const imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny214 = "/assets/login/whats-your-favorite-space-photo-v05-c4-z5-e79-mny214.svg";
 
+/** Mobile: the island floats above the title, with two full-width pill buttons below. */
+function LoginMobile({ onLogin, onBack }) {
+  const pill = "flex h-[60px] w-full items-center justify-center rounded-full font-['Rancho'] text-[30px] leading-none text-white transition-transform active:scale-[0.98]"
+  return (
+    <main className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-black px-[24px] pb-[56px] pt-[84px] text-white">
+      <img alt="" src={imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny212} className="pointer-events-none absolute inset-0 -z-10 size-full object-cover opacity-60" />
+      <div className="asteroid-drift asteroid-a pointer-events-none absolute bottom-[-40px] left-[-30px] -z-10 w-[34vw] max-w-[200px]" aria-hidden>
+        <img alt="" src={imgChatGptImageSep212026044551Pm1} className="w-full object-contain" />
+      </div>
+      <div className="asteroid-drift asteroid-b pointer-events-none absolute right-[-40px] top-[70px] -z-10 w-[30vw] max-w-[180px] rotate-[109deg]" aria-hidden>
+        <img alt="" src={imgChatGptImageSep212026044551Pm1} className="w-full object-contain" />
+      </div>
+      <div className="asteroid-drift asteroid-c pointer-events-none absolute bottom-[12%] right-[-50px] -z-10 w-[40vw] max-w-[240px] rotate-[46deg]" aria-hidden>
+        <img alt="" src={imgChatGptImageSep212026044551Pm1} className="w-full object-contain" />
+      </div>
+
+      <img alt="" src={imgChatGptImageSep212026044209Pm1} className="m-float w-[min(76vw,400px)] object-contain" aria-hidden />
+      <h1 className="-mt-[6%] font-['Rancho'] text-[clamp(76px,24vw,124px)] leading-none">LOGIN</h1>
+      <p className="mt-[6px] text-center font-['Kalnia'] text-[13px] tracking-[0.22em] text-white/60" style={{ fontVariationSettings: '"wdth" 100' }}>
+        JOIN THE CONSTELLATION
+      </p>
+      <div className="mt-[30px] flex w-full max-w-[340px] flex-col gap-[14px]">
+        <button
+          type="button"
+          onClick={onLogin}
+          className={`${pill} shadow-[0_10px_30px_rgba(59,144,237,0.25)]`}
+          style={{ backgroundImage: `url("${imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny212}")`, backgroundSize: '900px auto', backgroundPosition: '45% 52%' }}
+        >
+          Login with Google
+        </button>
+        <button type="button" onClick={onBack} className={`${pill} border border-[#3b90ed] bg-black/30 backdrop-blur-sm`}>
+          Back
+        </button>
+      </div>
+    </main>
+  )
+}
+
 export default function Login() {
   const navigate = useNavigate()
+  const isMobile = useIsMobile()
   const goBack = () => (window.history.length > 1 ? navigate(-1) : navigate('/page'))
+  if (isMobile) return <LoginMobile onLogin={() => navigate('/page')} onBack={goBack} />
 
   return (
     <Artboard height={742}>
@@ -47,12 +88,12 @@ export default function Login() {
         <div className="-translate-x-1/2 absolute h-[459px] left-[calc(50%-126px)] top-[170px] w-[526px]" data-node-id="2:413" data-name="ChatGPT Image Sep 21, 2026, 04_42_09 PM 1">
           <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgChatGptImageSep212026044209Pm1} />
         </div>
-        <div className="absolute bottom-[-67px] h-[218px] left-[12px] w-[199px]" data-node-id="2:414" data-name="ChatGPT Image Sep 21, 2026, 04_45_51 PM 1">
+        <div className="asteroid-drift asteroid-a absolute bottom-[-67px] h-[218px] left-[12px] w-[199px]" data-node-id="2:414" data-name="ChatGPT Image Sep 21, 2026, 04_45_51 PM 1">
           <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgChatGptImageSep212026044551Pm1} />
         </div>
         <div className="absolute flex h-[259.6px] items-center justify-center right-[-92.3px] top-[10px] w-[271.298px]" data-node-id="2:415">
           <div className="flex-none rotate-[109.19deg]">
-            <div className="h-[218px] relative w-[199px]" data-name="ChatGPT Image Sep 21, 2026, 04_45_51 PM 2">
+            <div className="asteroid-drift asteroid-b h-[218px] relative w-[199px]" data-name="ChatGPT Image Sep 21, 2026, 04_45_51 PM 2">
               <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgChatGptImageSep212026044551Pm1} />
             </div>
           </div>
@@ -62,7 +103,7 @@ export default function Login() {
         </p>
         <div className="absolute bottom-[-22.55px] flex h-[418.555px] items-center justify-center right-[88.78px] w-[419.221px]" data-node-id="2:417">
           <div className="flex-none rotate-[46.01deg]">
-            <div className="h-[309.576px] relative w-[282.913px]" data-name="ChatGPT Image Sep 21, 2026, 04_45_51 PM 3">
+            <div className="asteroid-drift asteroid-c h-[309.576px] relative w-[282.913px]" data-name="ChatGPT Image Sep 21, 2026, 04_45_51 PM 3">
               <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgChatGptImageSep212026044551Pm1} />
             </div>
           </div>

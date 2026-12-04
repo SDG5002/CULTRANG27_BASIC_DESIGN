@@ -1,6 +1,8 @@
 // Figma: CULTRANG1 › /page-6 (Desktop 1280×1692)
 import { Link } from 'react-router-dom'
 import Artboard from '../components/Artboard'
+import EventCategoryMobile from '../components/EventCategoryMobile'
+import { useIsMobile } from '../components/useIsMobile'
 
 const imgWhatsYourFavoriteSpacePhotoV05C4Z5E79Mny213 = "/assets/coding/whats-your-favorite-space-photo-v05-c4-z5-e79-mny213.png";
 const imgFloatingIsland = "/assets/technical-events/floating-island.png";
@@ -11,6 +13,7 @@ const imgConstellationLines = "/assets/technical-events/constellation-lines.svg"
 const imgConstellationDots = "/assets/technical-events/constellation-dots.svg";
 
 export default function TechnicalEvents() {
+  if (useIsMobile()) return <EventCategoryMobile title="TECHNICAL EVENTS" island={imgFloatingIsland} />
   return (
     <Artboard height={1692}>
       <div className="bg-white relative size-full" data-node-id="2:438" data-name="Desktop">

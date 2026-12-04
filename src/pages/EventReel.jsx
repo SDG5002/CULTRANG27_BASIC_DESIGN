@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom'
 import Artboard from '../components/Artboard'
 import { NAV_HEIGHT } from '../components/SiteNav'
 import { PhotoFilmstrip, ProjectedVideo } from '../components/GalleryReel'
+import GalleryMobile from '../components/GalleryMobile'
+import { useIsMobile } from '../components/useIsMobile'
 
 const imgCrimsonWispsInTheDarkCosmos1 = "/assets/event-reel/crimson-wisps-in-the-dark-cosmos1.png";
 const imgVintageOutdoorCinemaScreen1 = "/assets/event-reel/vintage-outdoor-cinema-screen1.png";
@@ -12,6 +14,7 @@ const imgVintageSepiaFilmstripFrame2 = "/assets/event-reel/vintage-sepia-filmstr
 const imgVintageFilmReelEventButton1 = "/assets/event-reel/vintage-film-reel-event-button1.png";
 
 export default function EventReel() {
+  if (useIsMobile()) return <GalleryMobile title="EVENT REEL" kicker="Cultrang · Highlights" reelLink />
   return (
     <Artboard height={742} topInset={NAV_HEIGHT}>
       <div className="bg-white relative size-full" data-node-id="2:630" data-name="Desktop">

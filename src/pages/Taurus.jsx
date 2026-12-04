@@ -1,5 +1,7 @@
 // Figma: CULTRANG1 › /page-13 (Desktop 1280×742)
 import Artboard from '../components/Artboard'
+import Ticker from '../components/Ticker'
+import { useIsMobile } from '../components/useIsMobile'
 
 const imgPainterlyMidnightNebulaStarfield1 = "/assets/taurus/painterly-midnight-nebula-starfield1.png";
 const imgConstellationsOfCulturesTypography1 = "/assets/taurus/constellations-of-cultures-typography1.png";
@@ -44,30 +46,30 @@ export function TaurusScene() {
 
 const TICKER_TEXT = 'JOIN THE RIOT. DIVE INTO THE WORLD OF CULTURE.'
 
-/**
- * Orange news-ticker strip that scrolls endlessly across the top of the screen.
- * Sized in design pixels via --dp (1 design px at the current window width).
- */
+/** Orange news-ticker strip that scrolls endlessly across the top of the screen. */
 export function TaurusTicker({ top = '0px' }) {
-  const items = Array.from({ length: 8 }, (_, i) => (
-    <span key={i} className="ticker-item">
-      {TICKER_TEXT}
-      <span className="ticker-star" aria-hidden>
-        ✦
-      </span>
-    </span>
-  ))
+  return <Ticker text={TICKER_TEXT} top={top} />
+}
+
+/** Mobile: ticker on top, the bull with its hand-painted name, then the "Constellations of Cultures" lettering. */
+export function TaurusMobile() {
   return (
-    <div className="ticker" style={{ top }} role="marquee" aria-label={TICKER_TEXT}>
-      <div className="ticker-track" aria-hidden>
-        <div className="ticker-group">{items}</div>
-        <div className="ticker-group">{items}</div>
+    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#050414] pt-[60px]">
+      <img alt="" src={imgPainterlyMidnightNebulaStarfield1} className="pointer-events-none absolute inset-0 -z-10 size-full object-cover object-[30%_50%]" />
+      <Ticker text={TICKER_TEXT} inline />
+      <div className="relative mx-auto flex w-full max-w-[620px] flex-1 flex-col justify-center px-[12px] pb-[40px] pt-[20px]">
+        <div className="relative mx-auto aspect-[864/576] w-[112%] max-w-none -translate-x-[3%]">
+          <img alt="" src={imgColorfulTaurusBullConstellationSticker1} className="absolute inset-0 size-full object-contain" />
+          <img alt="Taurus" src={imgHandPaintedTaurusLettering1} className="absolute left-[62%] top-[17%] w-[28%] rotate-[-18.94deg] object-contain" />
+        </div>
+        <img alt="Constellations of Cultures" src={imgConstellationsOfCulturesTypography1} className="mx-auto mt-[4px] w-full max-w-[560px] object-contain" />
       </div>
-    </div>
+    </section>
   )
 }
 
 export default function Taurus() {
+  if (useIsMobile()) return <TaurusMobile />
   return (
     // Always exactly one screen tall: the artwork scales to cover the window,
     // keeping the bottom ("Constellations of Cultures") and right edge in view.
